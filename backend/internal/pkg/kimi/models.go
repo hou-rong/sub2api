@@ -19,6 +19,8 @@ var defaultModels = []Model{
 	{ID: "kimi-for-coding", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi For Coding"},
 	{ID: "kimi-for-coding-highspeed", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi For Coding Highspeed"},
 	{ID: "k3", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K3"},
+	{ID: "k3.1-pro", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K3.1 Pro"},
+	{ID: "k3.1-pro-highspeed", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K3.1 Pro Highspeed"},
 	{ID: "k2p7", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K2.7 Code"},
 	{ID: "k2p6", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K2.6 Code"},
 	{ID: "k2p5", Object: "model", OwnedBy: "moonshot", DisplayName: "Kimi K2.5 Code"},

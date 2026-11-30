@@ -243,6 +243,7 @@ func ProvideAccountUsageService(
 	openAIGatewayService *OpenAIGatewayService,
 	kimiTokenProvider *KimiTokenProvider,
 	httpUpstream HTTPUpstream,
+	opsService *OpsService,
 ) *AccountUsageService {
 	service := NewAccountUsageService(
 		accountRepo,
@@ -260,6 +261,9 @@ func ProvideAccountUsageService(
 	service.agentIdentityWS = openAIGatewayService
 	service.kimiTokenProvider = kimiTokenProvider
 	service.httpUpstream = httpUpstream
+	if opsService != nil {
+		service.opsMonitoring = opsService
+	}
 	return service
 }
 

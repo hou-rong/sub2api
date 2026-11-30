@@ -109,7 +109,7 @@ func (s *OpenAIGatewayService) forwardKimiChatCompletions(
 	} else if userAgent := strings.TrimSpace(c.GetHeader("User-Agent")); userAgent != "" {
 		upstreamReq.Header.Set("User-Agent", userAgent)
 	}
-	account.ApplyHeaderOverrides(upstreamReq.Header)
+	account.ApplyHeaderOverrides(upstreamReq.Context(), upstreamReq.Header)
 
 	// 6. 发送请求
 	proxyURL := ""

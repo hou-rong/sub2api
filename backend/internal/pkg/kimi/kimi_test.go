@@ -236,11 +236,15 @@ func TestDefaultModelMappingIncludesKimiAliases(t *testing.T) {
 	require.Equal(t, "kimi-for-coding", mapping["kimi-code"])
 	require.Equal(t, "kimi-for-coding", mapping["kimi-for-coding"])
 	require.Equal(t, "kimi-for-coding-highspeed", mapping["kimi-for-coding-highspeed"])
+	require.Equal(t, "k3.1-pro", mapping["k3.1-pro"])
+	require.Equal(t, "k3.1-pro-highspeed", mapping["k3.1-pro-highspeed"])
 	require.Equal(t, "k3", mapping["k3"])
 	require.Equal(t, "k2p7", mapping["k2p7"])
 	require.Equal(t, "kimi-k2-thinking", mapping["kimi-k2-thinking"])
 
 	ids := DefaultModelIDs()
 	require.Contains(t, ids, "kimi-for-coding")
+	require.Contains(t, ids, "k3.1-pro")
+	require.Contains(t, ids, "k3.1-pro-highspeed")
 	require.Len(t, DefaultModels(), len(ids))
 }

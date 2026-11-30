@@ -130,7 +130,7 @@ func (s *AccountUsageService) fetchKimiUsage(ctx context.Context, account *Accou
 	} else {
 		req.Header.Set("User-Agent", "sub2api-usage-probe/1.0")
 	}
-	account.ApplyHeaderOverrides(req.Header)
+	account.ApplyHeaderOverrides(withoutHeaderOverrideRequestScope(req.Context()), req.Header)
 
 	proxyURL := ""
 	if account.ProxyID != nil && account.Proxy != nil {
