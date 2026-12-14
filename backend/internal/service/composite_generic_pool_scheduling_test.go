@@ -239,12 +239,12 @@ func TestGenericCompositePool_ClaimGateFiltersNonClaimingAccounts(t *testing.T) 
 	// 谓词直测：池请求用 claims（防 IsModelSupported 的 allow-all 冒领），非池请求
 	// 保持 IsModelSupported 原语义。
 	poolCtx := genericPoolTestContext([]string{PlatformKimi, PlatformZhipu})
-	// 空 mapping 的 kimi 账号对无关平台模型是 allow-all（旧语义），但 claims 规则 B
+	// 空 mapping 的 zhipu 账号对无关平台模型是 allow-all（旧语义），但 claims 规则 B
 	// 下 detector 平台不一致 → 池路径不得入选。
-	kimiEmpty := genericPoolTestAccount(44104, PlatformKimi, groupID, 0, nil, nil)
-	require.True(t, kimiEmpty.IsModelSupported("deepseek-chat"), "旧语义 allow-all 仍成立，池路径必须改用 claims 谓词")
-	require.False(t, svc.gatewaySchedulingModelSupported(poolCtx, &kimiEmpty, "deepseek-chat"))
-	require.True(t, svc.gatewaySchedulingModelSupported(context.Background(), &kimiEmpty, "deepseek-chat"))
+	zhipuEmpty := genericPoolTestAccount(44104, PlatformZhipu, groupID, 0, nil, nil)
+	require.True(t, zhipuEmpty.IsModelSupported("deepseek-chat"), "旧语义 allow-all 仍成立，池路径必须改用 claims 谓词")
+	require.False(t, svc.gatewaySchedulingModelSupported(poolCtx, &zhipuEmpty, "deepseek-chat"))
+	require.True(t, svc.gatewaySchedulingModelSupported(context.Background(), &zhipuEmpty, "deepseek-chat"))
 	// 池内平台 + 显式 mapping 命中：claims 通过。
 	require.True(t, svc.gatewaySchedulingModelSupported(poolCtx, &accounts[2], "other-model"))
 }

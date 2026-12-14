@@ -419,9 +419,10 @@ func TestOpenAICompositePool_ClaimsPredicateGatesPoolMembership(t *testing.T) {
 	resetOpenAIAdvancedSchedulerSettingCacheForTest()
 	defer resetOpenAIAdvancedSchedulerSettingCacheForTest()
 
-	poolCtx := WithCompositeCandidatePlatforms(context.Background(), []string{PlatformKimi, PlatformDeepseek, PlatformOpenCodeGo})
+	poolCtx := WithCompositeCandidatePlatforms(context.Background(), []string{PlatformKimi, PlatformDeepseek, PlatformOpenCodeGo, PlatformZhipu})
 	deepseekAccount := compositePoolTestAccount(35001, PlatformDeepseek, 22007, 0, nil)
 	kimiAccount := compositePoolTestAccount(35002, PlatformKimi, 22007, 0, nil)
+	zhipuAccount := compositePoolTestAccount(35004, PlatformZhipu, 22007, 0, nil)
 	opencodeMapped := compositePoolTestAccount(35003, PlatformOpenCodeGo, 22007, 0, map[string]any{"my-model": "deepseek-chat"})
 
 	// 官方 deepseek 空 mapping：native detector 命中 → 可 claim。
@@ -429,12 +430,15 @@ func TestOpenAICompositePool_ClaimsPredicateGatesPoolMembership(t *testing.T) {
 	require.True(t, openAISchedulingModelSupported(poolCtx, &deepseekAccount, "deepseek-flash", false))
 	// 无关平台空 mapping：不得凭 IsModelSupported 的 allow-all 冒领。
 	require.False(t, openAISchedulingModelSupported(poolCtx, &kimiAccount, "deepseek-chat", false))
-	require.True(t, kimiAccount.IsModelSupported("deepseek-chat"), "旧语义 allow-all 仍成立，池路径必须改用 claims 谓词")
+	require.False(t, openAISchedulingModelSupported(poolCtx, &zhipuAccount, "deepseek-chat", false))
+	require.True(t, zhipuAccount.IsModelSupported("deepseek-chat"), "旧语义 allow-all 仍成立，池路径必须改用 claims 谓词")
 	// opencode_go：显式 mapping 命中可入池，空/未命中不入。
 	require.True(t, openAISchedulingModelSupported(poolCtx, &opencodeMapped, "my-model", false))
 	require.False(t, openAISchedulingModelSupported(poolCtx, &opencodeMapped, "deepseek-chat", false))
 	// 非 pool 请求保持 IsModelSupported 原语义。
-	require.True(t, openAISchedulingModelSupported(context.Background(), &kimiAccount, "deepseek-chat", false))
+	require.True(t, openAISchedulingModelSupported(context.Background(), &zhipuAccount, "deepseek-chat", false))
+	require.False(t, openAISchedulingModelSupported(context.Background(), &kimiAccount, "deepseek-chat", false))
+	require.True(t, openAISchedulingModelSupported(poolCtx, &kimiAccount, "k3.1-pro", false))
 
 	// 资格检查命名否决点。
 	reason := openAICompatibleAccountEligibilityFailureReason(poolCtx, &kimiAccount, PlatformOpenAI, "deepseek-chat", false, "")
